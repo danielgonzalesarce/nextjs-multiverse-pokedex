@@ -153,19 +153,30 @@ export default async function Home() {
       <CharacterSearch />
 
       <section className="bg-white px-4 py-10 sm:px-6 lg:px-8">
-        <div className="mx-auto grid max-w-7xl gap-4 md:grid-cols-3">
-          <Justification
-            title="Lista principal"
-            text="Uso SSG porque la API publica no cambia en cada visita y force-cache evita pedir los mismos datos en cada render."
-          />
-          <Justification
-            title="Busqueda"
-            text="Uso CSR porque depende de lo que escribe el usuario; useState guarda filtros y useEffect consulta la API en tiempo real."
-          />
-          <Justification
-            title="Detalle"
-            text="Uso ISR porque las rutas se generan estaticamente por id y se actualizan cada 10 dias con revalidate."
-          />
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-6">
+            <p className="text-sm font-black uppercase tracking-[0.2em] text-emerald-700">
+              Justificacion
+            </p>
+            <h2 className="mt-2 text-3xl font-black">
+              Por que se uso SSG, CSR e ISR
+            </h2>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            <Justification
+              title="Lista principal"
+              text="Uso SSG porque la API publica no cambia en cada visita y force-cache evita pedir los mismos datos en cada render."
+            />
+            <Justification
+              title="Busqueda"
+              text="Uso CSR porque depende de lo que escribe el usuario; useState guarda filtros y useEffect consulta la API en tiempo real."
+            />
+            <Justification
+              title="Detalle"
+              text="Uso ISR porque las rutas se generan estaticamente por id y se actualizan cada 10 dias con revalidate."
+            />
+          </div>
         </div>
       </section>
     </main>
